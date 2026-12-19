@@ -85,6 +85,7 @@
     ranger                  # ranger shell (https://github.com/ranger/ranger)
     nnn                     # nnn shell (https://github.com/jarun/nnn)
     xplr                    # xplr shell (https://github.com/sayanarijit/xplr)
+    yazi                    # yazi shell (custom)
     vim_shell               # vim shell indicator (:sh)
     midnight_commander      # midnight commander shell (https://midnight-commander.org/)
     nix_shell               # nix shell (https://nixos.org/nixos/nix-pills/developing-with-nix-shell.html)
@@ -1570,6 +1571,12 @@
   # Type `p10k help segment` for documentation and a more sophisticated example.
   function prompt_example() {
     p10k segment -f 208 -i '⭐' -t 'hello, %n'
+  }
+
+  function prompt_yazi() {
+    if [[ -n "$YAZI_LEVEL" ]]; then
+      p10k segment -f 178 -i '🦆' -t "yazi($YAZI_LEVEL)"
+    fi
   }
 
   # User-defined prompt segments may optionally provide an instant_prompt_* function. Its job

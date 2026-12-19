@@ -52,7 +52,9 @@ def print_pdf_run
   puts "PDF size: #{pdf_size_dots[0]} x #{pdf_size_dots[1]} dots"
   system 'lpoptions -p epson -o Resolution=360x180dpi'
   system "lpoptions -p epson -o PageSize=Custom.#{pdf_size_dots[0]}x#{pdf_size_dots[1]}"
-  system "lpr -P epson #{Shellwords.escape pdf}"
+  # print-scaling=none 防止 CUPS 把自定义纸张回退成 A4 并自动旋转/放大
+  # (libcupsfilters >= 2.2.0 用 PDFio 重写 pdftopdf 后引入的回归)
+  system "lpr -P epson -o print-scaling=none #{Shellwords.escape pdf}"
 end
 
 if $args[0] == '--repl'

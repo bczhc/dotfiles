@@ -1,13 +1,13 @@
 {
     "arrowStyle": 0,
-    "currentColor": "#ffff4d4d",
+    "currentColor": "#ffff0000",
     "highlighterStyle": 1,
     "highlighterWidth": 6,
     "magnifierScale": 2.75,
     "magnifierShape": 0,
     "markerFilled": true,
     "markerShape": 0,
-    "mosaicBlockSize": 14,
+    "mosaicBlockSize": 48,
     "mosaicStyle": 0,
     "numberStyle": 0,
     "numberWidth": 3,
@@ -17,7 +17,7 @@
     "strokeWidth": 5,
     "textBackgroundColor": "#00000000",
     "textFontFamily": "Sans Serif",
-    "textFontWeight": 600,
+    "textFontWeight": 700,
     "textItalic": false,
     "textSize": 3
 }

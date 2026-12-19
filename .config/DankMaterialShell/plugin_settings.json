@@ -9,10 +9,15 @@
     "enabled": true,
     "history": [
       "xeyes",
+      "drp",
+      "aduac",
+      "q sol",
+      "setsid",
+      "rime-add-words",
+      "setsi",
       "audac",
       "yes",
       "xetes",
-      "rime-add-words",
       "xxeyes",
       "vkcube",
       "pulse con",
@@ -22,12 +27,7 @@
       "yazi",
       "vkcubej",
       "glxgears",
-      "virt-manager",
-      "wayneko",
-      "thu",
-      "alacritty-cpu",
-      "typora",
-      "gsr-ui"
+      "virt-manager"
     ]
   },
   "alarmClock": {
@@ -50,6 +50,6 @@
   "myEmojiLauncher": {
     "enabled": true,
     "trigger": ":e ",
-    "recentEmojis": "😭,🥰,😋,😂,🤣,🥺,😔,😤,🤬,😞,😓,😡,🤔,😱,🙏,😹,👍,😨,😳"
+    "recentEmojis": "😂,👍,😱,😇,😭,😋,😡,😢,😹,🤣,🤔,🤚,✋,🤩,😅,☠️,☠,😳,🥺,🙂"
   }
 }

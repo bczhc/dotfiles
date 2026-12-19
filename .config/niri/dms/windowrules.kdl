@@ -89,6 +89,7 @@ window-rule {
     match title="^Open"
     match title="QEMU\/KVM$"
     match app-id="gtk3-textarea"
+    match title=r#"WSJT.*QSO$"#
 
     open-floating true
 }
@@ -211,6 +212,16 @@ window-rule {
 
     float-above-fullscreen true
 }
+
+// Netease Desktop Pet
+window-rule {
+    match title="Open Orpheus Desktop Pet"
+
+    float-above-fullscreen true
+    input-passthrough true
+    focus-ring { off; }
+}
+
 
 window-rule {
     match app-id="yazi-filechooser"

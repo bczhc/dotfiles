@@ -270,18 +270,18 @@ function sortuniq() {
 alias starth='start-hyprland'
 alias baksys='sync; sudo snapsys'
 
-dd_warn_msg="⚠️ Please use 'ddck' instead of 'dd'"
+#dd_warn_msg="⚠️ Please use 'ddck' instead of 'dd'"
 
 # Special handling for `dd`: use `ddck` instead
-sudo() {
-    if [[ "$1" == "dd" ]]; then
-        echo $dd_warn_msg
-    else
-        command sudo "$@"
-    fi
-}
+#sudo() {
+#    if [[ "$1" == "dd" ]]; then
+#        echo $dd_warn_msg
+#    else
+#        command sudo "$@"
+#    fi
+#}
 
-alias dd='echo $dd_warn_msg'
+#alias dd='echo $dd_warn_msg'
 alias linkstart='__GLX_VENDOR_LIBRARY_NAME=mesa __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink LIBGL_KOPPER_DRI2=1'
 
 alias glow='glow --pager'
@@ -308,3 +308,9 @@ alias gpulow='sudo nvidia-smi -lmc 405,405; sudo nvidia-smi -lgc 472,472'
 alias gpunormal='sudo nvidia-smi -lmc 405,7001; sudo nvidia-smi -lgc 472,2100'
 
 alias h='htop'
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/bczhc/.local/bin:$PATH"
+
+export AGY_CLI_MAC_OPTION_AS_ALT=0

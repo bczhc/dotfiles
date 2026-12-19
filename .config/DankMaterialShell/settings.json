@@ -626,7 +626,8 @@
     "hslHue": -1,
     "hslSaturation": 0,
     "hslLightness": 1,
-    "valid": true
+    "valid": true,
+    "rgba": -1
   },
   "desktopClockShowDate": true,
   "desktopClockShowAnalogNumbers": false,
@@ -653,7 +654,8 @@
     "hslHue": -1,
     "hslSaturation": 0,
     "hslLightness": 1,
-    "valid": true
+    "valid": true,
+    "rgba": -1
   },
   "systemMonitorShowCpu": true,
   "systemMonitorShowCpuGraph": true,
@@ -720,8 +722,8 @@
         "eDP-1": {
           "width": 366.3125,
           "height": 230.359375,
-          "x": 33.6875,
-          "y": 313.79296875
+          "x": 29.8828125,
+          "y": 329.3125
         },
         "": {
           "width": 160,
@@ -759,14 +761,14 @@
         "DP-2": {
           "width": 222.3671875,
           "height": 222.3671875,
-          "x": 145.18359375,
-          "y": 56.3515625
+          "x": 142.41015625,
+          "y": 57.55078125
         },
         "eDP-1": {
           "width": 200,
           "height": 200,
-          "x": 173.9921875,
-          "y": 71.30859375
+          "x": 173.8203125,
+          "y": 71.79296875
         },
         "": {
           "width": 120,
@@ -1060,8 +1062,8 @@
         "eDP-1": {
           "width": 420,
           "height": 420,
-          "x": 996.75390625,
-          "y": 55.984375
+          "x": 1012.30078125,
+          "y": 66.83203125
         },
         "HEADLESS-1": {
           "width": 420,

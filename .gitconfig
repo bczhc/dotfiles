@@ -23,7 +23,7 @@
 [pull]
 	rebase = false
 [cinnabar]
-	version-check = 1785769721
+	version-check = 1792633672
 [init]
 	defaultBranch = master
 [filter "lfs"]

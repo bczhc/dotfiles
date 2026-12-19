@@ -23,6 +23,7 @@ Finally it turned out that I had an off in the config output "eDP-1" which I add
     //scale 1
     mode "2560x1600@240.000"
     //mode "2560x1600@60.002"
+    icc-profile "~/.local/share/icc/edid-962f3b801915af201581d0237eca16f6.icc"
 }
 output "HEADLESS-1" {
     scale 1.5
@@ -263,6 +264,8 @@ overview {
 // See the binds section below for more spawn examples.
 // This line starts waybar, a commonly used bar for Wayland compositors.
 environment {
+    WEBKIT_DISABLE_DMABUF_RENDERER "1"
+
     // IME
     XMODIFIERS "@im=fcitx"
     QT_IM_MODULES "wayland;fcitx"

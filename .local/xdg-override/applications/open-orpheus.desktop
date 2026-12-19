@@ -1,7 +1,12 @@
 [Desktop Entry]
-Name=Netease Cloud Music (OpenOrpheus, bwrap)
-Name[zh_CN]=网易云音乐 (OpenOrpheus, bwrap)
-Exec=/home/bczhc/AppSandbox/NeteaseCloudMusic-OpenOrpheus/bwrap
+#Name=Netease Cloud Music (OpenOrpheus, bwrap)
+#Name[zh_CN]=网易云音乐 (OpenOrpheus, bwrap)
+#Exec=/home/bczhc/AppSandbox/NeteaseCloudMusic-OpenOrpheus/bwrap
+
+Name=Netease Cloud Music (OpenOrpheus)
+Name[zh_CN]=网易云音乐 (OpenOrpheus)
+Exec=env -u http_proxy -u https_proxy /home/bczhc/bin/open-orpheus-0.20.0-x86_64.AppImage
+
 Terminal=false
 Type=Application
 #Icon=/usr/share/icons/open-orpheus.svg
