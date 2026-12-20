@@ -135,9 +135,10 @@ binds {
     // Mod+Shift+P { power-off-monitors; }
     // Due to https://github.com/niri-wm/niri/discussions/3691, use this
     // workaround below.
-    //Mod+Shift+P { spawn-sh "/home/bczhc/bin/scripts/niri/power-off-monitors-dms-issue-workaround"; }
     // 20260427 update: https://github.com/niri-wm/niri/pull/3910 fixes this somehow.
-    Mod+Shift+P { power-off-monitors; }
+    // 20261220 update: regressed / still leaking on power-off-monitors, re-enabling workaround.
+    Mod+Shift+P { spawn-sh "/home/bczhc/bin/scripts/niri/power-off-monitors-dms-issue-workaround"; }
+    // Mod+Shift+P { power-off-monitors; }
 
     // Mangohud global hotkey
     Mod+F11 { spawn-sh "/home/bczhc/bin/scripts/manage-mangohud refresh"; }

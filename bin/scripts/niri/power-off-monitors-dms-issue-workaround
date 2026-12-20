@@ -1,18 +1,36 @@
 #!/bin/bash
 # See: https://github.com/niri-wm/niri/discussions/3691
 
-dms_service=dms-igpu.service
-drm_device=card1-DP-2
+set -u
+
+dms_service=dms-custom.service
+lock_file="${XDG_RUNTIME_DIR:-/tmp}/power-off-monitors-dms-workaround.lock"
+
+exec 9>"$lock_file"
+flock -n 9 || exit 0
+
+any_connected_monitor_on() {
+    local status_file dpms_file
+    for status_file in /sys/class/drm/card*-*/status; do
+        [ -r "$status_file" ] || continue
+        [ "$(<"$status_file")" = "connected" ] || continue
+        dpms_file="${status_file%/status}/dpms"
+        if [ -r "$dpms_file" ] && [ "$(<"$dpms_file")" = "On" ]; then
+            return 0
+        fi
+    done
+    return 1
+}
 
 systemctl --user stop "$dms_service"
 niri msg action power-off-monitors
 
 sleep 1
 
-# Poll and wait for monitor reactivated.
+# Poll and wait for any connected monitor to be reactivated.
 while :; do
-    status="$(cat /sys/class/drm/"$drm_device"/dpms)"
-    [ "$status" == "On" ] && break
+    systemctl --user is-active --quiet niri.service || exit 0
+    any_connected_monitor_on && break
     sleep 1
 done
 
