@@ -41,3 +41,7 @@ done
 fd . ~/Games -d1 -x echo '{/.}' | while read -r name; do
     rsync -aR --delete ~/./Games/"$name"/launch .
 done
+
+# antigravity-cli
+rsync -aR ~/./.gemini/antigravity-cli/title.sh ~/./.gemini/antigravity-cli/statusline.sh .
+jq 'del(.trustedWorkspaces)' ~/.gemini/antigravity-cli/settings.json > .gemini/antigravity-cli/settings.json

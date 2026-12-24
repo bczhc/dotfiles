@@ -1,3 +1,13 @@
+// === Mod+F# bindings summary ===
+// Mod+F1  : niri msg action toggle-view-lock
+// Mod+F2  : $HOMESCRIPT_DIR/niri/screenshot --markshot
+// Mod+F5  : playerctl play-pause (allow-when-locked=true)
+// Mod+F9  : gsr-ui-cli toggle-pause
+// Mod+F10 : gsr-ui-cli toggle-record
+// Mod+F11 : /home/bczhc/bin/scripts/manage-mangohud refresh
+// Mod+F12 : /home/bczhc/bin/scripts/manage-mangohud toggle
+// ===============================
+
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+D { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
@@ -5,7 +15,7 @@ binds {
     Mod+Shift+U { spawn "rofi" "-show" "calc"; }
 
     //Mod+V { spawn "bash" "-c" "cliphist list | wldebug rofi -dmenu | tee -a ~/wllog"; }
-    Mod+V { spawn "bash" "-c" "cliphist list | /mnt/nvme/open-source/rofi/build/rofi -dmenu -display-columns 2 | cliphist decode | wl-copy"; }
+    Mod+V { spawn "bash" "-c" "sel=$(cliphist list | /mnt/nvme/open-source/rofi/build/rofi -dmenu -display-columns 2) && [ -n \"$sel\" ] && printf '%s\n' \"$sel\" | cliphist decode | wl-copy"; }
     //Mod+V { spawn "bash" "-c" "wldebug rofi -dpi 72 -show | tee -a ~/wllog"; }
     //Mod+V { spawn "/bin/fuzzel"; }
 
@@ -83,6 +93,7 @@ binds {
     XF86AudioStop        allow-when-locked=true { spawn-sh "playerctl stop"; }
     XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
     XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
+    Mod+F5               allow-when-locked=true { spawn-sh "playerctl play-pause"; }
 
     // Example brightness key mappings for brightnessctl.
     // You can use regular spawn with multiple arguments too (to avoid going through "sh"),

@@ -429,7 +429,7 @@ cursor {
         on
         max-multiplier 4.0
         behavior "hold"
-        shake-interval-ms 300
+        shake-interval-ms 500
         min-diagonal 100.0
         sensitivity 2.0
     }

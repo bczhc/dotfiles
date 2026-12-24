@@ -249,8 +249,8 @@
   "networkPreference": "auto",
   "iconTheme": "System Default",
   "cursorSettings": {
-    "theme": "BreezeX-RosePine-Linux",
-    "size": 28,
+    "theme": "Naiwa-Cursors",
+    "size": 38,
     "niri": {
       "hideWhenTyping": false,
       "hideAfterInactiveMs": 0
