@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Firefox Remote Debugging
+Exec=firefox --marionette --remote-debugging-port 9222
+Type=Application
+Icon=firefox
+Terminal=false
+Categories=WebBrowser;Network;
+Keywords=marionette;debug;remote-debugging;9222;

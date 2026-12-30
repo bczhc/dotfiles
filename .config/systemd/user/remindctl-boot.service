@@ -1,0 +1,10 @@
+[Unit]
+Description=Re-arm reminder timer and catch missed reminders on login (remindctl)
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/bczhc/.local/bin/remindctl dispatch --boot
+
+[Install]
+WantedBy=graphical-session.target

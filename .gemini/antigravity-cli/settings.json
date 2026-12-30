@@ -1,7 +1,7 @@
 {
   "agentMode": "accept-edits",
   "altScreenMode": "always",
-  "model": "Gemini Helium (Medium)",
+  "model": "Gemini Neon (High)",
   "statusLine": {
     "type": "command",
     "command": "~/.gemini/antigravity-cli/statusline.sh",

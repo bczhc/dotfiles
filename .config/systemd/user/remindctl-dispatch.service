@@ -1,0 +1,6 @@
+[Unit]
+Description=Dispatch due reminders and update overlay (remindctl)
+
+[Service]
+Type=oneshot
+ExecStart=/home/bczhc/.local/bin/remindctl dispatch

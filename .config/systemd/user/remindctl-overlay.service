@@ -1,0 +1,8 @@
+[Unit]
+Description=Non-resident Quickshell layer-shell reminder overlay (remindctl)
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/home/bczhc/bin/qs -p /home/bczhc/code/remindctl/ui/overlay.qml
+Restart=no

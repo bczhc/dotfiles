@@ -23,7 +23,7 @@ Finally it turned out that I had an off in the config output "eDP-1" which I add
     //scale 1
     mode "2560x1600@240.000"
     //mode "2560x1600@60.002"
-    icc-profile "~/.local/share/icc/edid-962f3b801915af201581d0237eca16f6.icc"
+    //icc-profile "~/.local/share/icc/edid-962f3b801915af201581d0237eca16f6.icc"
 }
 output "HEADLESS-1" {
     scale 1.5
@@ -288,6 +288,9 @@ environment {
     // Wayland hint
     ELECTRON_OZONE_PLATFORM_HINT "auto"
     GDK_BACKEND "wayland"
+    // MuseScore
+    // It's buggy
+    // MU_QT_QPA_PLATFORM "wayland"
 
     NIRI_SPAWN_FLAG "1"
 

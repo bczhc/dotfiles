@@ -18,7 +18,7 @@ window-rule {
         blur true
     }
 
-    //float-above-fullscreen true
+    float-above-fullscreen true
 }
 
 window-rule {
@@ -90,6 +90,8 @@ window-rule {
     match title="QEMU\/KVM$"
     match app-id="gtk3-textarea"
     match title=r#"WSJT.*QSO$"#
+
+    match app-id="MuseScore4" title=r#".*属性"#
 
     open-floating true
 }

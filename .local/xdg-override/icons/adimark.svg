@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Warm vintage QSL burgundy / plum-slate squircle background -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3d1e33"/>
+      <stop offset="52%" stop-color="#271324"/>
+      <stop offset="100%" stop-color="#170b17"/>
+    </linearGradient>
+
+    <!-- Warm rose-amber ambient glow -->
+    <radialGradient id="glow" cx="28%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#ec4899" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Inner rim highlight -->
+    <linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fda4af" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0.08"/>
+    </linearGradient>
+
+    <!-- Warm cream QSL postcard paper -->
+    <linearGradient id="cardPaper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+
+    <!-- QSL card top accent stripe -->
+    <linearGradient id="cardBanner" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+
+    <!-- Confirmed green seal gradient -->
+    <linearGradient id="seal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <!-- Stamp box gradient -->
+    <linearGradient id="stamp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#09030a" flood-opacity="0.55"/>
+    </filter>
+
+    <filter id="cardShadow" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#09030a" flood-opacity="0.45"/>
+    </filter>
+
+    <clipPath id="squircleClip">
+      <rect x="32" y="32" width="448" height="448" rx="104" ry="104"/>
+    </clipPath>
+  </defs>
+
+  <!-- Base squircle -->
+  <rect x="32" y="32" width="448" height="448" rx="104" ry="104" fill="url(#bg)"/>
+  <rect x="32" y="32" width="448" height="448" rx="104" ry="104" fill="url(#glow)"/>
+
+  <!-- Subtle postmark cancel wavy lines in background -->
+  <g clip-path="url(#squircleClip)" opacity="0.12" stroke="#fda4af" fill="none" stroke-width="3">
+    <path d="M 32 104 Q 90 88 148 104 T 264 104 T 380 104 T 480 104"/>
+    <path d="M 32 124 Q 90 108 148 124 T 264 124 T 380 124 T 480 124"/>
+    <path d="M 32 144 Q 90 128 148 144 T 264 144 T 380 144 T 480 144"/>
+  </g>
+
+  <!-- Crisp inner border -->
+  <rect x="34" y="34" width="444" height="444" rx="102" ry="102" fill="none" stroke="url(#rim)" stroke-width="3"/>
+
+  <!-- Stacked back QSL card (subtle tilt for physical stack feel) -->
+  <g transform="rotate(5 256 248)" opacity="0.55">
+    <rect x="92" y="136" width="328" height="222" rx="22" ry="22" fill="#f5d0fe" opacity="0.35"/>
+  </g>
+
+  <!-- Main physical QSL Postcard (slight crisp tilt -3.5 deg) -->
+  <g transform="rotate(-3.5 252 246)" filter="url(#cardShadow)">
+    <!-- Paper body -->
+    <rect x="86" y="132" width="332" height="226" rx="22" ry="22" fill="url(#cardPaper)"/>
+    <!-- Top decorative airmail / QSL ribbon -->
+    <path d="M 108 132 H 396 A 22 22 0 0 1 418 154 V 164 H 86 V 154 A 22 22 0 0 1 108 132 Z" fill="url(#cardBanner)"/>
+
+    <!-- Postage stamp top-right of postcard -->
+    <rect x="334" y="180" width="60" height="72" rx="8" fill="#fff7ed" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 5"/>
+    <rect x="343" y="189" width="42" height="54" rx="4" fill="url(#stamp)"/>
+    <!-- Mini wave inside stamp -->
+    <g stroke="#fffbeb" fill="none" stroke-width="3.5" stroke-linecap="round">
+      <circle cx="364" cy="222" r="4" fill="#fffbeb" stroke="none"/>
+      <path d="M 354 212 A 14 14 0 0 1 374 212"/>
+      <path d="M 349 205 A 21 21 0 0 1 379 205" opacity="0.8"/>
+    </g>
+
+    <!-- Bold "QSL" badge / header block on left of card -->
+    <rect x="112" y="186" width="96" height="24" rx="8" fill="#4c1d3d"/>
+    <!-- QSO details grid lines on card -->
+    <rect x="112" y="232" width="186" height="12" rx="6" fill="#92400e" opacity="0.6"/>
+    <rect x="112" y="260" width="150" height="12" rx="6" fill="#92400e" opacity="0.42"/>
+    <rect x="112" y="288" width="124" height="12" rx="6" fill="#92400e" opacity="0.32"/>
+
+    <!-- Subtle vertical postcard divider -->
+    <line x1="316" y1="184" x2="316" y2="332" stroke="#b45309" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Small RST / Band table cells at bottom-left -->
+    <rect x="112" y="316" width="46" height="18" rx="6" fill="#fbbf24" opacity="0.75"/>
+    <rect x="168" y="316" width="54" height="18" rx="6" fill="#fb7185" opacity="0.65"/>
+    <rect x="232" y="316" width="44" height="18" rx="6" fill="#38bdf8" opacity="0.65"/>
+  </g>
+
+  <!-- Large crisp Confirmed / Marked Stamp Seal (bottom-right) -->
+  <g filter="url(#shadow)">
+    <!-- Outer dark separation ring -->
+    <circle cx="366" cy="356" r="78" fill="#170b17"/>
+    <!-- Vibrant emerald confirmation seal -->
+    <circle cx="366" cy="356" r="68" fill="url(#seal)"/>
+    <!-- Inner rubber-stamp dashed ring -->
+    <circle cx="366" cy="356" r="56" fill="none" stroke="#ecfdf5" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="8 6"/>
+    <!-- Bold checkmark -->
+    <path d="M 335 357 L 357 379 L 400 334" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

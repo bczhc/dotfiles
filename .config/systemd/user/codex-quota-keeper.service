@@ -1,0 +1,14 @@
+[Unit]
+Description=Codex 5h Quota Auto-Renew Daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/bczhc/.local/bin/codex-quota-keeper --model gpt-6.3-astra --offset 120 run
+Restart=on-failure
+RestartSec=30
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

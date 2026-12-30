@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Firefox No-Proxy Remote Debugging
+Exec=env -u http_proxy -u https_proxy firefox "--profile=/home/bczhc/.mozilla/firefox/profile: firefox non-proxy" --marionette --remote-debugging-port 9222
+Type=Application
+Icon=firefox
+Terminal=false
+Categories=WebBrowser;Network;
+Keywords=marionette;debug;remote-debugging;9222;no-proxy;

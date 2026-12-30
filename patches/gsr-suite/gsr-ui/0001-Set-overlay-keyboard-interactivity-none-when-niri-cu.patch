@@ -1,0 +1,68 @@
+From e9b4b06e26ec7477bf01b6fbfe0db9e8262da03a Mon Sep 17 00:00:00 2001
+From: Zhai Can <bczhc0@126.com>
+Date: Wed, 30 Dec 2026 05:51:48 +0800
+Subject: [PATCH] Set overlay keyboard interactivity "none" when niri cursor is
+ locked
+
+---
+ src/OverlayUi.cpp | 29 ++++++++++++++++++++++++++++-
+ 1 file changed, 28 insertions(+), 1 deletion(-)
+
+diff --git a/src/OverlayUi.cpp b/src/OverlayUi.cpp
+index 8c75828..d3304a8 100644
+--- a/src/OverlayUi.cpp
++++ b/src/OverlayUi.cpp
+@@ -1,7 +1,9 @@
+ #include "../include/OverlayUi.hpp"
+ #include "../include/App.hpp"
+ #include "../include/Theme.hpp"
++#include "../include/Process.hpp"
+ #include "../include/Utils.hpp"
++#include "../external/picojson.h"
+ #include "../include/gui/OverlayFrontPage.hpp"
+ #include "../include/gui/Utils.hpp"
+ #include "../include/CursorTracker/CursorTracker.hpp"
+@@ -158,6 +160,29 @@ namespace gsr {
+         hide();
+     }
+ 
++    static bool niri_cursor_locked() {
++        const char *xdg_current_desktop = getenv("XDG_CURRENT_DESKTOP");
++        const char *niri_socket = getenv("NIRI_SOCKET");
++        if((!xdg_current_desktop || !strstr(xdg_current_desktop, "niri")) && (!niri_socket || niri_socket[0] == '\0'))
++            return false;
++
++        const char *command_args[] = { "niri", "msg", "-j", "pointer-constraints", nullptr };
++        std::string output;
++        if(exec_program_on_host_get_stdout(command_args, output, false) != 0)
++            return false;
++
++        picojson::value root_json;
++        if(!picojson::parse(root_json, output).empty())
++            return false;
++
++        if(!root_json.is<picojson::object>())
++            return false;
++
++        const picojson::object &obj = root_json.get<picojson::object>();
++        const auto it = obj.find("locked");
++        return it != obj.end() && it->second.is<bool>() && it->second.get<bool>();
++    }
++
+     void OverlayUi::show() {
+         if(visible)
+             return;
+@@ -243,7 +268,9 @@ namespace gsr {
+         if(wayland_native_overlay) {
+             // wlr-layer-shell OVERLAY surface — full-monitor, no decorations, native Wayland.
+             window_create_params.window_type = MGL_WINDOW_TYPE_OVERLAY;
+-            window_create_params.layer_shell_options.keyboard_interactivity = MGL_LAYER_SHELL_KEYBOARD_INTERACTIVITY_EXCLUSIVE;
++            window_create_params.layer_shell_options.keyboard_interactivity = niri_cursor_locked()
++                ? MGL_LAYER_SHELL_KEYBOARD_INTERACTIVITY_NONE
++                : MGL_LAYER_SHELL_KEYBOARD_INTERACTIVITY_EXCLUSIVE;
+             window_create_params.layer_shell_options.exclusive_zone = -1;
+         } else {
+             // MGL_WINDOW_TYPE_DIALOG is needed for kde plasma wayland in some cases, otherwise the window will pop up on another activity
+-- 
+2.56.1
+

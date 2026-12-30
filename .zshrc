@@ -314,3 +314,16 @@ alias h='htop'
 export PATH="/home/bczhc/.local/bin:$PATH"
 
 export AGY_CLI_MAC_OPTION_AS_ALT=0
+
+# Codex interactive window title
+codex() {
+  if [[ -t 0 && -t 1 && -r "$HOME/.codex/codex-title.py" ]]; then
+    case "$1" in
+      exec|e|review|login|logout|mcp*|app-server*|completion|sandbox|debug|apply|a|cloud|features|help|update|--help|-h|-V|--version)
+        command codex "$@" ;;
+      *) command python3 "$HOME/.codex/codex-title.py" "${commands[codex]}" "$@" ;;
+    esac
+  else
+    command codex "$@"
+  fi
+}
